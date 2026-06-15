@@ -1,8 +1,8 @@
 export interface WaveformData {
   time: number[]
-  bhz: number[]  // vertical component
-  bhn: number[]  // north component
-  bhe: number[]  // east component
+  bhz: number[]
+  bhn: number[]
+  bhe: number[]
   samplingRate: number
 }
 
@@ -28,4 +28,41 @@ export interface SeismicEvent {
   depth: number
   originTime: string
   location: string
+}
+
+export type ComponentKey = 'bhz' | 'bhn' | 'bhe'
+
+export interface ComponentConfig {
+  key: ComponentKey
+  label: string
+  color: string
+}
+
+export interface PickMarkLine {
+  xAxis: number
+  label: {
+    formatter: string
+    color: string
+    fontSize: number
+    fontWeight: 'bold' | 'normal'
+  }
+  lineStyle: {
+    color: string
+    width: number
+    type: 'dashed' | 'solid'
+  }
+}
+
+export interface FormattedPick {
+  id: string
+  type: 'P' | 'S'
+  timeDisplay: string
+  confidenceDisplay: string
+  typeColor: string
+}
+
+export interface StaLtaParams {
+  staWindow: number
+  ltaWindow: number
+  threshold: number
 }
